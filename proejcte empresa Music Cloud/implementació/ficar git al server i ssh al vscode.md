@@ -191,3 +191,20 @@ nothing to commit, working tree clean
 PS C:\Users\Administrador\git\ASIX-ASO>
 ```
 >
+
+## Comprovar l error de Remote SSH
+
+> al conectar sortia ServerFailedToStart. He ficat aquesta opcio a la configuracio del vscode del PC per provar l altre metode:
+
+```json
+"remote.SSH.useExecServer": false
+```
+
+> despres he revisat el registre del Core. El vscode nomes esperava 4 segons i el servidor ha acabat d arrancar despres. He comprovat que el servidor respon amb HTTP 200 i que es la mateixa versio que tinc al PC.
+
+```text
+Extension host agent listening on 53860
+HTTP: 200
+```
+
+> he tornat a conectar des del vscode i ara si que entra al Core. La carpeta del repo es C:\Users\Administrador\git\ASIX-ASO.
