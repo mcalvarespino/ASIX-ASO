@@ -208,5 +208,17 @@ PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementaci
 Noms rebuts: Prova1 Prova2
 Quantitat: 2
 ```
- 
+> com es veu al ps1 he afeguit un bucle abaix treient la comprovacio del trim i fent que en cambi de crear una ou fagui un buble foreach reocorreguent tots els nosm proporcionats i creantlos he fet la prova pertinent i funciona corectament;
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU Prova1,Prova2
+Creada: Prova1
+Creada: Prova2
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU Prova1,Prova2
+Ja existeix: Prova1
+Ja existeix: Prova2
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ara falta que pugi crear descendents. 
  
