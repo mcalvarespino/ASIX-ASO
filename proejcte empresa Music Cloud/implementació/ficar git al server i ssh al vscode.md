@@ -151,3 +151,43 @@ PS C:\Users\Administrador> Start-Process -FilePath "C:\Users\Administrador\Git-s
 
 ```
 >la sortida es la següent:
+```powershell
+PS C:\Users\Administrador>
+PS C:\Users\Administrador> & "C:\Program Files\Git\cmd\git.exe" --version
+git version 2.56.1.windows.2
+PS C:\Users\Administrador>
+```
+>ara vinculem elcore amb el meu git:
+```powershell
+PS C:\Users\Administrador> $env:Path = $env:Path + ";C:\Program Files\Git\cmd"
+PS C:\Users\Administrador> git config --global user.name "Marcos"
+PS C:\Users\Administrador> git config --global user.email "mcalvar.espino@gmail.com"
+PS C:\Users\Administrador> New-Item -ItemType Directory -Path C:\Users\Administrador\git -Force
+
+
+    Directorio: C:\Users\Administrador
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        01/12/2026     16:32                git
+
+
+PS C:\Users\Administrador> Set-Location C:\Users\Administrador\git
+PS C:\Users\Administrador\git> git clone https://github.com/mcalvarespino/ASIX-ASO.git
+Cloning into 'ASIX-ASO'...
+
+
+```
+>aqui es veu que hem preparat les dades per clonar el git i ara estem clonant el repo.
+>aqui es veu que sa fet correctament:
+```powershell
+PS C:\Users\Administrador\git> Set-Location .\ASIX-ASO
+PS C:\Users\Administrador\git\ASIX-ASO> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+PS C:\Users\Administrador\git\ASIX-ASO>
+```
+>
