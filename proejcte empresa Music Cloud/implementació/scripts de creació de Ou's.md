@@ -184,3 +184,5 @@ PS C:\Users\Administrador>
 >per començar farem la creacio de la principal simple:
 
 >primer copiarem el script del 6 a un nou i començarem a editarlo
+> primer he copiat el script 6 al 7. Canviare el nom per una llista de noms i ficare la cerca i la creacio dins d’un foreach.
+>cambiiarem [string]$nomOU, per [string[]]$nomOU, per que pugui rebre una llista en cambi de un sol per començar.
