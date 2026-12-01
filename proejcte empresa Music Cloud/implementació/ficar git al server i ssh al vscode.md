@@ -192,19 +192,39 @@ PS C:\Users\Administrador\git\ASIX-ASO>
 ```
 >
 
-## Comprovar l error de Remote SSH
+>aqui es veu que git no ho reconeix aixi que li fiquem la ruta de git:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO> hostname
+SRV-AD-01
+PS C:\Users\Administrador\git\ASIX-ASO> git pull
+git: El término "git" no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable.
+Compruebe la ortografía del nombre o, si se incluyó una ruta de acceso, compruebe que la ruta de acceso es correcta e inténtelo de nuevo.
 
-> al conectar sortia ServerFailedToStart. He ficat aquesta opcio a la configuracio del vscode del PC per provar l altre metode:
+[General Feedback]
+  Los comandos más similares son:
+    ➤ gi, gin, It
 
-```json
-"remote.SSH.useExecServer": false
+PS C:\Users\Administrador\git\ASIX-ASO> git status
+git: El término "git" no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable.
+Compruebe la ortografía del nombre o, si se incluyó una ruta de acceso, compruebe que la ruta de acceso es correcta e inténtelo de nuevo.
+
+[General Feedback]
+  Los comandos más similares son:
+    ➤ gi, gin, It
+
+PS C:\Users\Administrador\git\ASIX-ASO> 
+PS C:\Users\Administrador
+\git\ASIX-ASO> $env:Path = $env:Path + ";C:\Program Files\Git\cmd"
+PS C:\Users\Administrador\git\ASIX-ASO> git --version
+git version 2.56.1.windows.2
+PS C:\Users\Administrador\git\ASIX-ASO> git pull
+remote: Enumerating objects: 16, done.
+remote: Counting objects: 100% (16/16), done.
+remote: Compressing objects: 100% (6/6), done.
+Unpacking objects:  58% (7/12), 692 bytes | 1024Unpacking objects:  66% (8/12), 692 bytes | 1024Unpacking objects:  75% (9/12), 692 bytes | 1024Unpacking objects:  83% (10/12), 692 bytes | 102
+remote: Total 12 (delta 6), reused 11 (delta 5), pack-reused 0 (from 0)
+Unpacking objects:  91% (11/12), 692 bytes | 102Unpacking objects: 100% (12/12), 692 bytes | 102Unpacking objects: 100% (12/12), 44.39 KiB | 45.00 KiB/s, done.
+From https://github.com/mcalvarespino/ASIX-ASO
+   5695179..b8b17e4
+
 ```
-
-> despres he revisat el registre del Core. El vscode nomes esperava 4 segons i el servidor ha acabat d arrancar despres. He comprovat que el servidor respon amb HTTP 200 i que es la mateixa versio que tinc al PC.
-
-```text
-Extension host agent listening on 53860
-HTTP: 200
-```
-
-> he tornat a conectar des del vscode i ara si que entra al Core. La carpeta del repo es C:\Users\Administrador\git\ASIX-ASO.
