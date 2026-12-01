@@ -6,6 +6,9 @@ param (
     [string[]]$nomOU,
     [string]$ruta = "DC=musiccloud,DC=local"
 )
+Write-Host "Noms rebuts:" $nomOU
+Write-Host "Quantitat:" $nomOU.Count
+return
 
 try {
     # primer comprovo que la ruta existeix.

@@ -186,3 +186,27 @@ PS C:\Users\Administrador>
 >primer copiarem el script del 6 a un nou i començarem a editarlo
 > primer he copiat el script 6 al 7. Canviare el nom per una llista de noms i ficare la cerca i la creacio dins d’un foreach.
 >cambiiarem [string]$nomOU, per [string[]]$nomOU, per que pugui rebre una llista en cambi de un sol per començar.
+
+>al server executarem el script 07 per provarlo amb el parametre nomou cambiat per rebre llista:
+```powershell
+
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU MusicCloud        
+Ja existeix: MusicCloud                                                                                                 
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+ ```
+ >ara per comprovar que reb diversos noms ho farem afeguitn temproalment aquestes linies al codi:
+ ```powershell
+ Write-Host "Noms rebuts:" $nomOU
+Write-Host "Quantitat:" $nomOU.Count
+return
+
+ ```
+>aqui es veu que ho reb be seguidament treurem la prova del codi:
+```powershell
+Ja existeix: MusicCloud                                                                                                 
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU Prova1,Prova2
+Noms rebuts: Prova1 Prova2
+Quantitat: 2
+```
+ 
+ 
