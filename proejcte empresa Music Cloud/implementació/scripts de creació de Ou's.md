@@ -182,3 +182,5 @@ PS C:\Users\Administrador>
 >Jo el que faria seria: Primer comprovare que la ruta existeix, Despres mirarem si la UO principal ja esta creada i si falta la crearem, a le shores un cop estigui la principal que volem crear les filles ja existeixi o lhaguem creat farem les filles que estan a baix 
 
 >per començar farem la creacio de la principal simple:
+
+>primer copiarem el script del 6 a un nou i començarem a editarlo
