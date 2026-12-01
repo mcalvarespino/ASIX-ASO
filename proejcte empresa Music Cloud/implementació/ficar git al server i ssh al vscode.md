@@ -123,5 +123,31 @@ github.com                                     A      60    Answer     20.2
 PS C:\Users\Administrador>
 
 ```
-> ara instalem git...
+> ara instalem git i es veu que ja  funciona:
+```powershell
 
+PS C:\Users\Administrador> Invoke-WebRequest -Uri "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe" -                                                                            Escribiendo solicitud web                                                      Escribiendo secuencia de solicitud... (Número de bytes escritos: 49152)
+
+
+```
+>mentres va carregant farem la conexio de ssh vs code al core directe:
+>per fer aixo instalarem remote ssh.
+>aquet sera el fitxer de config ssh per conectarnos al core:
+```txt
+Host 192.168.56.115
+  HostName 192.168.56.115
+  User Administrador
+```
+
+>continuem amb el git;
+```powershell
+PS C:\Users\Administrador> Start-Process -FilePath "C:\Users\Administrador\Git-setup.exe" -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-" -Wait -WindowStyle Hidden
+
+```
+>aqui listalem el que ja hem descarregat.
+>aqui comprovem:
+```powershell
+& "C:\Program Files\Git\cmd\git.exe" --version
+
+```
+>la sortida es la següent:
