@@ -20,9 +20,10 @@ if ($pare.ObjectClass -ne "domainDNS" -and $pare.ObjectClass -ne "organizational
     Write-Host "La ruta ha de ser el domini o una UO."
     return
 }
+
 foreach ($nom in $nomOU) {
 
-    # busco la UO que toca en aquesta volta.
+    # busco la UO que toca en aquesta per saber si la creo o no.
     try {
         $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
     }
