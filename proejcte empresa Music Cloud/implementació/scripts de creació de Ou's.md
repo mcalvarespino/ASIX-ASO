@@ -221,6 +221,51 @@ Ja existeix: Prova2
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >ara falta que pugi crear descendents que ho farem indicantli altres rutes
+> primer he executat el script amb MusicCloud i mha dit que ja existeix. Ara la borrare i provare de crear-la una altra vegada.
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU MusicCloud
+Ja existeix: MusicCloud
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ma sortit error al borrarles per que no he fet lo de treure el antieliminacio de ous:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Remove-ADOrganizationalUnit -Identity "OU=MusicCloud,DC=musiccloud,DC=local" -Confirm:$false
+Remove-ADOrganizationalUnit: Acceso denegado.
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+
+```
+>ara el treurem i les borrem:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Set-ADOrganizationalUnit -Identity "OU=MusicCloud,DC=musiccloud,DC=local" -ProtectedFromAccidentalDeletion $false
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ara borrem ital...
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Remove-ADOrganizationalUnit -Identity "OU=MusicCloud,DC=musiccloud,DC=local" -Confirm:$false
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ara crearem varies ous dins de la principal Musiccloud i despres tornem a executar creant 2 dins de equips (servers i clients):
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU Usuaris,Equips,Grups -ruta "OU=MusicCloud,DC=musiccloud,DC=local"
+OU creada: Usuaris
+OU creada: Equips
+OU creada: Grups
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU Clients,Servidors -ruta "OU=Equips,OU=MusicCloud,DC=musiccloud,DC=local"
+OU creada: Clients
+OU creada: Servidors
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> .\crear_ou_07.ps1 -nomOU Clients,Servidors -ruta "OU=Equips,OU=MusicCloud,DC=musiccloud,DC=local"
+Ja existeix: Clients
+Ja existeix: Servidors
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
 
 
- 
+ >es veu que ens diu que ja existeixen i qeu san creat tal com deurien:
+ ```powershell
+ Equips     OU=Equips,OU=MusicCloud,DC=musiccloud,DC=local
+Clients    OU=Clients,OU=Equips,OU=MusicCloud,DC=musiccloud,DC=local
+Servidors  OU=Servidors,OU=Equips,OU=MusicCloud,DC=musiccloud,DC=local
+Grups      OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```

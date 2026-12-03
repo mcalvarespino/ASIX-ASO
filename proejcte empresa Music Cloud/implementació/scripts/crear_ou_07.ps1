@@ -5,7 +5,7 @@ param (
 )
 
 try {
-     Get-ADObject -Identity $ruta -ErrorAction Stop
+     Get-ADObject -Identity $ruta -ErrorAction Stop | Out-Null
 }
 catch {
     Write-Host "No puc accedir a la ruta: $ruta"
@@ -24,6 +24,7 @@ foreach ($nom in $nomOU) {
 
     if (-not $OU) {
         New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+        Write-Host "OU creada: $nom"
     }
     else {
         Write-Host "Ja existeix: $nom"
