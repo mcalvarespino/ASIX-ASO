@@ -220,5 +220,7 @@ Ja existeix: Prova1
 Ja existeix: Prova2
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
->ara falta que pugi crear descendents. 
+>ara falta que pugi crear descendents que ho farem indicantli altres rutes
+
+
  
