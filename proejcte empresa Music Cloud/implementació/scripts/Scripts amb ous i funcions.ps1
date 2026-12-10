@@ -1,3 +1,8 @@
+param (
+    [Parameter(Mandatory=$true)]
+    [string]$nom,
+    [string]$ruta = "DC=musiccloud,DC=local"
+)
 function Buscar-OU {
     param (
         [string]$nom,
@@ -18,14 +23,11 @@ function Buscar-OU {
 function Crear-OU {
     param (
         [string]$nom,
-        [string]$rutars
+        [string]$ruta
     )
 
     New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
 }
-
-$nom = "ProvaFuncions"
-$ruta = "OU=MusicCloud,DC=musiccloud,DC=local"
 
 $OU = Buscar-OU -nom $nom -ruta $ruta
 if (-not $OU) {
