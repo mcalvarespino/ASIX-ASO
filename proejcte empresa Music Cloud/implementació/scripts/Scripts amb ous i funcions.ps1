@@ -15,7 +15,6 @@ function Buscar-OU {
 
     
 }
-
 function Crear-OU {
     param (
         [string]$nom,

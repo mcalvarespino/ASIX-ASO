@@ -58,5 +58,48 @@ PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementaci
 >logicamet no retorna res i el valor de ou sera NULL ara passem amb la següent funcio de creació;
 >anem amb la fucio de creacio de Ou's i borrarem la prova de la crida de l afuncio anterior del script.
 >no ficare el codi aqui ja qu ej aesta lescript sino es triga massa a fer tot noems ficare proves com la següent:
->El següent plantejamen tseria executa buscar ou si la troba nof aguis res si no la troba (OU=NULL) executa crear OU amb els parametres.
+>El següent plantejamen tseria executa buscar ou si la troba no faguis res i si no la troba (OU=NULL) executa crear OU amb els parametres.
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+OU creada: ProvaFuncions
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+Ja existeix: ProvaFuncions
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>aqui es veu que ara al executar el script amb valors de prova de moment funciona correctament i si tornem a exevutar ens diu que ja existeix com hem fet al script, ara borrarem tornarem a crear i comprovem un altre cop , si funciona ja fdarme el script be
+>treiem la proteccio de la ou de prova i la borrem:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Set-ADOrganizationalUnit -Identity "OU=MusicCloud,DC=musiccloud,DC=local" -ProtectedFromAccidentalDeletion $false
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Remove-ADOrganizationalUnit -Identity "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local"                
 
+Confirmar
+¿Seguro que quiere realizar esta acción?
+Realizando la operación "Remove" en el objetivo "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local".
+[S] Sí  [T] Sí a todo  [N] No  [T] No a todo  [S] Suspender  Ayuda (el valor predeterminado es "S"): s
+Remove-ADOrganizationalUnit: Acceso denegado.
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+
+```
+>no ma deixat encara treient la proteccio ara mirarem per que
+>he tret la protect de Musiccloud i he de treure la  de OU de prova aixo ha passat per el autocompletado ara ho fare be:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Set-ADOrganizationalUnit -Identity "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local" -ProtectedFromAccidentalDeletion $false
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Remove-ADOrganizationalUnit -Identity "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local"                                     
+
+Confirmar
+¿Seguro que quiere realizar esta acción?
+Realizando la operación "Remove" en el objetivo "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local".
+[S] Sí  [T] Sí a todo  [N] No  [T] No a todo  [S] Suspender  Ayuda (el valor predeterminado es "S"): t
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ara tornem a crear i comprovem que funciona
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+OU creada: ProvaFuncions
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+Ja existeix: ProvaFuncions
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+
+```
+>Aqui es veu que torna a funcionar be aixi que borrem i donem la prova per acabada ara anem a acabar el script.
