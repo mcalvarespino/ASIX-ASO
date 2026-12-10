@@ -16,5 +16,11 @@ function Buscar-OU {
     
 }
 
-Buscar-OU -nom provaquenofunciona -ruta "DC=musiccloud,DC=local"
-
+function Crear-OU {
+    param (
+        [string]$nom,
+        [string]$rutars
+    )
+    
+    New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+}
