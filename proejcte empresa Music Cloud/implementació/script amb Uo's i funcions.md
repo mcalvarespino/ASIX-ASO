@@ -117,5 +117,27 @@ Realizando la operación "Remove" en el objetivo "OU=ProvaFuncions,OU=MusicCloud
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >ara hem de afeguir el bucle per crear varies una comprovacio de ruta per que sigui sempre idampotent i cambiar els parametre nom per que reubi llista com lanterior i ja estaria acabat fent proves ital.
+>provem la llista de noms i el bucle que hem fet;
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1" -nomOU ProvaFuncions1,ProvaFuncions2 -ruta "OU=MusicCloud,DC=musiccloud,DC=local"
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1" -nomOU ProvaFuncions1,ProvaFuncions2 -ruta "OU=MusicCloud,DC=musiccloud,DC=local"
+Ja existeix: ProvaFuncions1
+Ja existeix: ProvaFuncions2
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>com he tret que digui OU creada etc no surt pero en principi esta creada i si tornem a executar he deixat el text de ja existeix pero ho comprovarem igualment si sa creat:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Get-ADOrganizationalUnit -Filter * -SearchBase "OU=MusicCloud,DC=musiccloud,DC=local" -SearchScope OneLevel |
+>>     Select-Object Name,DistinguishedName
 
+Name           DistinguishedName
+----           -----------------
+Equips         OU=Equips,OU=MusicCloud,DC=musiccloud,DC=local
+Grups          OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+ProvaFuncions1 OU=ProvaFuncions1,OU=MusicCloud,DC=musiccloud,DC=local
+ProvaFuncions2 OU=ProvaFuncions2,OU=MusicCloud,DC=musiccloud,DC=local
+Usuaris        OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
 
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>aqui es veu que san creat les proves i ara les borrarem

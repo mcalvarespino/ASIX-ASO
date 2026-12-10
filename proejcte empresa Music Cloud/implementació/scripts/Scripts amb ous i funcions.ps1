@@ -29,6 +29,13 @@ function Crear-OU {
     New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
 }
 
+try {
+    Get-ADObject -Identity $ruta -ErrorAction Stop | Out-Null
+}
+catch {
+    return
+}
+
 foreach ($nom in $nomOU) {
     $OU = Buscar-OU -nom $nom -ruta $ruta
 
