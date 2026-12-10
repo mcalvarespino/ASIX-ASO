@@ -103,3 +103,19 @@ PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementaci
 
 ```
 >Aqui es veu que torna a funcionar be aixi que borrem i donem la prova per acabada ara anem a acabar el script.
+>ara hem provat que no tingui ningun error que impedeixi la execució del script i hem borrat la prova un altre cop:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1" -nom ProvaFuncions -ruta "OU=MusicCloud,DC=musiccloud,DC=local"                                                                                                    
+OU creada: ProvaFuncions
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> set-ADOrganizationalUnit -Identity "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local" -ProtectedFromAccidentalDeletion $false
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> remove-ADOrganizationalUnit -Identity "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local"                                     
+
+Confirmar
+¿Seguro que quiere realizar esta acción?
+Realizando la operación "Remove" en el objetivo "OU=ProvaFuncions,OU=MusicCloud,DC=musiccloud,DC=local".
+[S] Sí  [T] Sí a todo  [N] No  [T] No a todo  [S] Suspender  Ayuda (el valor predeterminado es "S"): t
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ara hem de afeguir el bucle per crear varies una comprovacio de ruta per que sigui sempre idampotent i cambiar els parametre nom per que reubi llista com lanterior i ja estaria acabat fent proves ital.
+
+

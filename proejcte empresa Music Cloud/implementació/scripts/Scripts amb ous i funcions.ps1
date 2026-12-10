@@ -1,6 +1,6 @@
 param (
     [Parameter(Mandatory=$true)]
-    [string]$nom,
+    [string[]]$nomOU,
     [string]$ruta = "DC=musiccloud,DC=local"
 )
 function Buscar-OU {
@@ -29,11 +29,15 @@ function Crear-OU {
     New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
 }
 
-$OU = Buscar-OU -nom $nom -ruta $ruta
-if (-not $OU) {
-    Crear-OU -nom $nom -ruta $ruta
-    Write-Host "OU creada: $nom"
-}
-else {
+foreach ($nom in $nomOU) {
+    $OU = Buscar-OU -nom $nom -ruta $ruta
+
+    if (-not $OU) {
+        Crear-OU -nom $nom -ruta $ruta
+    }
+    else {
     Write-Host "Ja existeix: $nom"
 }
+}
+
+
