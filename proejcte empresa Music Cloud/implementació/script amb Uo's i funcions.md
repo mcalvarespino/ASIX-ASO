@@ -19,6 +19,7 @@ function Buscar-OU {
 
     
 }
+Buscar-OU -nom MusicCloud -ruta "DC=musiccloud,DC=local"
 ```
 >a part la cridarem  guardant el valro a una variable per veure el seu funcioament de la següent manera:
 ```powershell
@@ -27,6 +28,33 @@ $OU = Buscar-UO -nom $nom -ruta $ruta
 >en principi ara si la cridem amb les dades que toquen ens retornaria si existeix o no una OU en concret.
 >prova de funcionament:
 ```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+                                                                                                                        
+City                     : 
+Country                  : 
+DistinguishedName        : OU=MusicCloud,DC=musiccloud,DC=local
+LinkedGroupPolicyObjects : {}
+ManagedBy                : 
+Name                     : MusicCloud
+ObjectClass              : organizationalUnit
+ObjectGUID               : 306f8b8e-35ee-490e-b7fc-dc989f0a7d9d
+PostalCode               : 
+State                    : 
+StreetAddress            : 
 
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 
 ```
+
+>vale si retorna les dades es que funciona si bussquem una qu eno existeix retorna aixo:
+```powershell
+Buscar-OU -nom provaquenofunciona -ruta "DC=musiccloud,DC=local"
+```
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1"
+
+```
+>logicamet no retorna res i el valor de ou sera NULL ara passem amb la següent funcio de creació;
+>anem amb la fucio de creacio de Ou's i borrarem la prova de la crida de l afuncio anterior del script.
+

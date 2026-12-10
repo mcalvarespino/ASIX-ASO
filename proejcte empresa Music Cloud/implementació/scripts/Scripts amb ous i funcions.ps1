@@ -16,3 +16,5 @@ function Buscar-OU {
     
 }
 
+Buscar-OU -nom provaquenofunciona -ruta "DC=musiccloud,DC=local"
+
