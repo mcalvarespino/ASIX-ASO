@@ -58,5 +58,5 @@ PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementaci
 >logicamet no retorna res i el valor de ou sera NULL ara passem amb la següent funcio de creació;
 >anem amb la fucio de creacio de Ou's i borrarem la prova de la crida de l afuncio anterior del script.
 >no ficare el codi aqui ja qu ej aesta lescript sino es triga massa a fer tot noems ficare proves com la següent:
-
+>El següent plantejamen tseria executa buscar ou si la troba nof aguis res si no la troba (OU=NULL) executa crear OU amb els parametres.
 
