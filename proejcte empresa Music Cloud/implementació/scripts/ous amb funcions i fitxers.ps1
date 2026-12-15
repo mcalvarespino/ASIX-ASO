@@ -37,9 +37,9 @@ foreach ($fila in $ous) {
     $OU = Buscar-OU -nom $nom -ruta $ruta
 
     if (-not $OU) {
-        Write-Host "No s'ha trobat: $nom"
+        Crear-OU -nom $nom -ruta $ruta
     }
     else {
         Write-Host "Ja existeix: $nom"
-}
+    }
 }

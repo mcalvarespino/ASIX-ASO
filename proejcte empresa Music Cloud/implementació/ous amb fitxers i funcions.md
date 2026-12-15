@@ -61,3 +61,19 @@ No s'ha trobat: Pera
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >aqui es veu que de moment funciona correctament.
+>ara cambiem el no sa troabt per la funcio de crear ou executem 2 vegades i veiem que funciona correctament:
+```powershell
+Ja existeix: Grups
+No s'ha trobat: Pera
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Ja existeix: Usuaris
+Ja existeix: Equips
+Ja existeix: Grups
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Ja existeix: Usuaris
+Ja existeix: Equips
+Ja existeix: Grups
+Ja existeix: Pera
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+> 
