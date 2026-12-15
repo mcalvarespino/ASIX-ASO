@@ -29,4 +29,11 @@ function Crear-OU {
 }
 
 $ous = Import-Csv -Path $fitxer -Delimiter ";"
-$ous
+
+foreach ($fila in $ous) {
+    $nom = $fila.nomOU
+    $ruta = $fila.ruta
+
+    Write-Host "Nom: $nom"
+    Write-Host "Ruta: $ruta"
+}
