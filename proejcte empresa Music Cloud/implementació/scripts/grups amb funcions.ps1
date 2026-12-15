@@ -1,3 +1,9 @@
+param (
+    [Parameter(Mandatory=$true)]
+    [string[]]$nomGrup,
+    [string]$ruta = "OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local"
+)
+
 function Buscar-Grup {
     param (
         [string]$nom
@@ -22,4 +28,5 @@ function Crear-Grup {
 
     New-ADGroup -Name $nom -SamAccountName $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
 }
+
 
