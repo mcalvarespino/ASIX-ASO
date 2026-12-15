@@ -37,3 +37,4 @@ foreach ($fila in $ous) {
     Write-Host "Nom: $nom"
     Write-Host "Ruta: $ruta"
 }
+
