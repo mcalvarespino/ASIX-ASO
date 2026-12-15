@@ -30,3 +30,22 @@ function Crear-Grup {
 }
 
 
+try {
+    Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop | Out-Null
+}
+catch {
+    return
+}
+
+foreach ($nom in $nomGrup) {
+    $grup = Buscar-Grup -nom $nom
+
+    if (-not $grup) {
+        Crear-Grup -nom $nom -ruta $ruta
+    }
+    else {
+        Write-Host "Ja existeix: $nom"
+    }
+}
+
+
