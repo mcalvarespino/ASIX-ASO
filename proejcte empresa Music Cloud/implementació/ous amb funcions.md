@@ -149,7 +149,7 @@ afeguirem aixo al final de lescript si no surt es que satura avans;
 Write-Host "Aquesta es la prova de que funciona el try catch per aturar lescript"
 
 ```
->fent la prova be i mal surt lo següent amb una ou que ja existeix amb ruta be i malament:
+>fent la prova be i mal surt lo següent ficant Musiccloud amb 2 M i normal.
 ```powershell
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1" -nomOU Prova -ruta "OU=MMusicCloud,DC=musiccloud,DC=local"
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1" -nomOU Prova -ruta "OU=MusicCloud,DC=musiccloud,DC=local" 

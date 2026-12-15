@@ -1,0 +1,2 @@
+>vale en plantejament de aquet seria el següent:
+>seria un script que rebi una llista de noms de grups com avans amb ous i una ruta o que tingui una per defecte i a partir daqui comprovem si existeix ruta i si existeix fem un bucle que crei el grup o no si existeix o no i que digui que ja existeix si es el cas seria aprofitar el de avans amb les comandes diferents per a grups i alguna cosa dif suposo.

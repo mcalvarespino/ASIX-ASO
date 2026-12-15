@@ -36,13 +36,7 @@ catch {
     return
 }
 
-try {
-    Get-ADObject -Identity $ruta -ErrorAction Stop | Out-Null
-}
-catch {
-    return
 
-}
 
 foreach ($nom in $nomOU) {
     $OU = Buscar-OU -nom $nom -ruta $ruta
@@ -55,6 +49,5 @@ foreach ($nom in $nomOU) {
 }
 }
 
-Write-Host "Aquesta es la prova de que funciona el try catch per aturar lescript"
 
 
