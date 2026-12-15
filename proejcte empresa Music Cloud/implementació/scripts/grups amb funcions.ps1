@@ -13,3 +13,13 @@ function Buscar-Grup {
     return $grup
 }
 
+function Crear-Grup {
+    
+    param (
+        [string]$nom,
+        [string]$ruta
+    )
+
+    New-ADGroup -Name $nom -SamAccountName $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
+}
+
