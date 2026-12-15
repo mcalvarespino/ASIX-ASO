@@ -34,7 +34,12 @@ foreach ($fila in $ous) {
     $nom = $fila.nomOU
     $ruta = $fila.ruta
 
-    Write-Host "Nom: $nom"
-    Write-Host "Ruta: $ruta"
-}
+    $OU = Buscar-OU -nom $nom -ruta $ruta
 
+    if (-not $OU) {
+        Write-Host "No s'ha trobat: $nom"
+    }
+    else {
+        Write-Host "Ja existeix: $nom"
+}
+}
