@@ -36,6 +36,13 @@ catch {
     return
 }
 
+try {
+    Get-ADObject -Identity $ruta -ErrorAction Stop | Out-Null
+}
+catch {
+    return
+}
+
 foreach ($nom in $nomOU) {
     $OU = Buscar-OU -nom $nom -ruta $ruta
 
