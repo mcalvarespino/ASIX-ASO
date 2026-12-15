@@ -34,6 +34,13 @@ foreach ($fila in $ous) {
     $nom = $fila.nomOU
     $ruta = $fila.ruta
 
+    try {
+        Get-ADObject -Identity $ruta -ErrorAction Stop | Out-Null
+    }
+    catch {
+        continue
+    }
+
     $OU = Buscar-OU -nom $nom -ruta $ruta
 
     if (-not $OU) {
