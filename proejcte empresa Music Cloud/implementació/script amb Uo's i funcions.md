@@ -141,3 +141,18 @@ Usuaris        OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >aqui es veu que san creat les proves i ara les borrarem
+
+>la ultima prova que farem sera ficar una ruta inexistent i veure si funciona correctament el try catch que hem fet per parar lescript si la ruta no existeix:
+afeguirem aixo al final de lescript si no surt es que satura avans;
+```powershell
+
+Write-Host "Aquesta es la prova de que funciona el try catch per aturar lescript"
+
+```
+>fent la prova be i mal surt lo següent amb una ou que ja existeix amb ruta be i malament:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1" -nomOU Prova -ruta "OU=MMusicCloud,DC=musiccloud,DC=local"
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\Scripts amb ous i funcions.ps1" -nomOU Prova -ruta "OU=MusicCloud,DC=musiccloud,DC=local" 
+Aquesta es la prova de que funciona el try catch per aturar lescript
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```

@@ -41,6 +41,7 @@ try {
 }
 catch {
     return
+
 }
 
 foreach ($nom in $nomOU) {
@@ -53,5 +54,7 @@ foreach ($nom in $nomOU) {
     Write-Host "Ja existeix: $nom"
 }
 }
+
+Write-Host "Aquesta es la prova de que funciona el try catch per aturar lescript"
 
 
