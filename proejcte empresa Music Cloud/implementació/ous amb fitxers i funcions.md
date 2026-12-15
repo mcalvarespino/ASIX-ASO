@@ -76,4 +76,59 @@ Ja existeix: Grups
 Ja existeix: Pera
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
-> 
+> vale ara afeguirem al csv totes les ous i comprovarem el seu funcionament(ficarem ous amb ruta inexistent), i existent per comprovar el funcionament del continue que hem implementat per que es salti una si laruta noe xisteix.
+
+nomOU;ruta
+MusicCloud;DC=musiccloud,DC=local
+Usuaris;OU=MusicCloud,DC=musiccloud,DC=local
+Interns;OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
+Externs;OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
+Grups;OU=MusicCloud,DC=musiccloud,DC=local
+Equips;OU=MusicCloud,DC=musiccloud,DC=local
+Servidors;OU=MusicCloud,DC=musiccloud,DC=local
+Comptes_de_servei;OU=MusicCloud,DC=musiccloud,DC=local
+
+```powershell
+Ja existeix: MusicCloud                                                                                                 
+Ja existeix: Usuaris
+Ja existeix: Grups
+Ja existeix: Equips
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Ja existeix: MusicCloud
+Ja existeix: Usuaris
+Ja existeix: Interns
+Ja existeix: Externs
+Ja existeix: Grups
+Ja existeix: Equips
+Ja existeix: Servidors
+Ja existeix: Comptes_de_servei
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+> ara afeguirem errors per veure si sels salta temporalment cada cop que es salti algo fiarme un misatge com ou saltada o algo aixi
+Comptes_de_servei;OU=MMusicCloud,DC=musiccloud,DC=local
+Comptes_de_servei;OU=aaMusicCloud,DC=musiccloud,DC=local
+>hem afeguit 2 ous amb ruta inexistent ara executem i comprovem si surt lo següent que hem ficat al codi;
+```powershell
+    catch {
+        Write-Host "OU saltada: $nom. No puc accedir a la ruta: $ruta"
+        continue
+    }
+```
+>aqui es veu que quan es salta una ou diu Ou saltada:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Ja existeix: MusicCloud
+Ja existeix: Usuaris
+Ja existeix: Interns
+Ja existeix: Externs
+Ja existeix: Grups
+Ja existeix: Equips
+Ja existeix: Servidors
+Ja existeix: Comptes_de_servei
+OU saltada: Comptes_de_servei. No puc accedir a la ruta: OU=MMusicCloud,DC=musiccloud,DC=local
+OU saltada: Comptes_de_servei. No puc accedir a la ruta: OU=aaMusicCloud,DC=musiccloud,DC=local
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ja tenim la estructura de ous creada i funciona correctament les proves que hem anat fent com es veu.
+
+

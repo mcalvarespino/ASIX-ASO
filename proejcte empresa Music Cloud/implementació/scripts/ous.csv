@@ -1,5 +1,11 @@
 nomOU;ruta
+MusicCloud;DC=musiccloud,DC=local
 Usuaris;OU=MusicCloud,DC=musiccloud,DC=local
-Equips;OU=MusicCloud,DC=musiccloud,DC=local
+Interns;OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
+Externs;OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
 Grups;OU=MusicCloud,DC=musiccloud,DC=local
-Pera;OU=MusicCloud,DC=musiccloud,DC=local
+Equips;OU=MusicCloud,DC=musiccloud,DC=local
+Servidors;OU=MusicCloud,DC=musiccloud,DC=local
+Comptes_de_servei;OU=MusicCloud,DC=musiccloud,DC=local
+Comptes_de_servei;OU=MMusicCloud,DC=musiccloud,DC=local
+Comptes_de_servei;OU=aaMusicCloud,DC=musiccloud,DC=local

@@ -38,6 +38,7 @@ foreach ($fila in $ous) {
         Get-ADObject -Identity $ruta -ErrorAction Stop | Out-Null
     }
     catch {
+        Write-Host "OU saltada: $nom. No puc accedir a la ruta: $ruta"
         continue
     }
 
