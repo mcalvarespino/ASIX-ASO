@@ -33,6 +33,7 @@ function Crear-Grup {
 try {
     Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop | Out-Null
 }
+
 catch {
     return
 }
