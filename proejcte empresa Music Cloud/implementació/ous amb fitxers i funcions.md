@@ -205,3 +205,54 @@ Ja existeix: Comptes_de_servei
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >ja torna a funcionar.
+>la ultima prova es afeguir 3 errors al csv(afegint una ou que no existeix, una amb una ruta incorrecta i una altra dins de un grup) i si executo i es idampotent estaria acabat aquet.
+```powershell
+Prova1;OU=MusicCloud,DC=musiccloud,DC=local
+Prova2;OU=NoExisteix,DC=musiccloud,DC=local
+Prova3;CN=GRP_Direccio,OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+```
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Ja existeix: MusicCloud
+Ja existeix: Usuaris
+Ja existeix: Interns
+Ja existeix: Externs
+Ja existeix: Grups
+Ja existeix: Equips
+Ja existeix: Servidors
+Ja existeix: Comptes_de_servei
+ADVERTENCIA: No s'ha pogut crear la OU Prova3
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Ja existeix: MusicCloud
+Ja existeix: Usuaris
+Ja existeix: Interns
+Ja existeix: Externs
+Ja existeix: Grups
+Ja existeix: Equips
+Ja existeix: Servidors
+Ja existeix: Comptes_de_servei
+Ja existeix: Prova1
+ADVERTENCIA: No s'ha pogut crear la OU Prova3
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> > 
+```
+>aqui es veu que es idampotent amb diferents tipus de coses invalides basicament la prova 1 la primera la creat la 2a diu que ja existeix, la prova 2  es salta els els 2 casos per ruta inexistent i la 3 diu que no sa pogut crear ens els 2 casos 
+>la ultima comprovacio es directament al server i aqui es veu que es tal cual hem dit que ha passat i ha mostrat lescript.
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> Get-ADOrganizationalUnit -Filter * | Format-Table Name,DistinguishedName                             
+
+Name               DistinguishedName
+----               -----------------
+Domain Controllers OU=Domain Controllers,DC=musiccloud,DC=local
+MusicCloud         OU=MusicCloud,DC=musiccloud,DC=local
+Usuaris            OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
+Equips             OU=Equips,OU=MusicCloud,DC=musiccloud,DC=local
+Grups              OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+Interns            OU=Interns,OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
+Externs            OU=Externs,OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local
+Servidors          OU=Servidors,OU=MusicCloud,DC=musiccloud,DC=local
+Comptes_de_servei  OU=Comptes_de_servei,OU=MusicCloud,DC=musiccloud,DC=local
+Prova1             OU=Prova1,OU=MusicCloud,DC=musiccloud,DC=local
+
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+
