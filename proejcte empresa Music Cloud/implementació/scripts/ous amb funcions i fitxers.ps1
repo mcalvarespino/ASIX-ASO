@@ -49,10 +49,16 @@ foreach ($fila in $ous) {
 
     $OU = Buscar-OU -nom $nom -ruta $ruta
 
-    if (-not $OU) {
+if (-not $OU) {
+    try {
         Crear-OU -nom $nom -ruta $ruta
     }
-    else {
-        Write-Host "Ja existeix: $nom"
+    catch {
+        Write-Warning "No s'ha pogut crear la OU $nom"
+        continue
     }
+}
+else {
+    Write-Host "Ja existeix: $nom"
+}
 }

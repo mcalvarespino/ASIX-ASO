@@ -142,3 +142,66 @@ PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementaci
 ```
 >Per solucionar aixo pararem el script si la ruta noe xisteix per qu eno dongui lerror comprovant avans el fitxer.
 
+>vale ara ficarem la ruta de un grup a la creaciod e Ou's per que pasi l aprova de la ruta en principi donaria error, la solucio seria un try catch com surt als apunts, pero farme la prova igualment per documentarla i cambiar el codi despres.
+>ficarem aixo al csv de ous:ProvaError;CN=GRP_Direccio,OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+```powershell
+Ja existeix: Usuaris
+Ja existeix: Interns
+Ja existeix: Externs
+Ja existeix: Grups
+Ja existeix: Equips
+Ja existeix: Servidors
+Ja existeix: Comptes_de_servei
+New-ADOrganizationalUnit: C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts\ous amb funcions i fitxers.ps1:28:5
+Line |
+  28 |      New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | No se puede agregar el objeto porque el principal del objeto no está en la lista de posibles superiores.
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>aqui es veu que peta pwer que no gestiomen la creacio de Ou's amb el try catch com es deuria de fer aixi que ho cambiem sense tocar el csv i veiem com es comporta lescript.
+```powershell
+    if (-not $OU) {
+        Crear-OU -nom $nom -ruta $ruta
+    }
+    else {
+        Write-Host "Ja existeix: $nom"
+    }
+```
+>hem cambiat aixo per aixo:
+```powershell
+if (-not $OU) {
+    try {
+        Crear-OU -nom $nom -ruta $ruta
+    }
+    catch {
+        Write-Warning "No s'ha pogut crear la OU $nom"
+        continue
+    }
+else {
+    Write-Host "Ja existeix: $nom"
+}
+}
+```
+>ara en principi si passa lerror que hem mostrat adalt hauria de saltar aquet i passar al següent sense que surti lerror i peti tot , per aixo ficarem lerror al mitg i mirarem que passa al executar:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+ADVERTENCIA: No s'ha pogut crear la OU ProvaError
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>funciona que salta i no peta el codi pero ara no em diu ja existeix X (el que esta al else ho soluciono i torno a executar.)
+>me liat amb els claudators ara ja funciona;
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Ja existeix: MusicCloud
+Ja existeix: Usuaris
+Ja existeix: Interns
+Ja existeix: Externs
+Ja existeix: Grups
+Ja existeix: Equips
+ADVERTENCIA: No s'ha pogut crear la OU ProvaError
+Ja existeix: Servidors
+Ja existeix: Comptes_de_servei
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ja torna a funcionar.
