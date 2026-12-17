@@ -130,5 +130,15 @@ OU saltada: Comptes_de_servei. No puc accedir a la ruta: OU=aaMusicCloud,DC=musi
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >ja tenim la estructura de ous creada i funciona correctament les proves que hem anat fent com es veu.
-
+>ara hem fet la prova de si noe xisteix el fitxer de creacio y peta:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\ous amb funcions i fitxers.ps1"
+Import-Csv: C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts\ous amb funcions i fitxers.ps1:34:8
+Line |
+  34 |  $ous = Import-Csv -Path $fitxer -Delimiter ";"
+     |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Could not find file 'C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts\oaus.csv'.
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>Per solucionar aixo pararem el script si la ruta noe xisteix per qu eno dongui lerror comprovant avans el fitxer.
 

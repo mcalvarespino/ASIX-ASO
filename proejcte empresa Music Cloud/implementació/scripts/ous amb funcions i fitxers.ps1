@@ -28,6 +28,12 @@ function Crear-OU {
     New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
 }
 
+
+
+if (-not (Test-Path $fitxer)) {
+    return
+}
+
 $ous = Import-Csv -Path $fitxer -Delimiter ";"
 
 foreach ($fila in $ous) {
