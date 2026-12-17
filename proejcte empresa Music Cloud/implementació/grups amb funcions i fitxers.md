@@ -20,3 +20,4 @@ GRP_CapInformatica   OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >aqui es veu que de moment va be.
+>la segona proba despres de fer el bucle que recorregui el fitxer agafant els valors nom i ruta i mostrantlos a cada volta com es podra veure al ps1 al executarlo funciona com vam fer amb ous(crec que tambe vaig documentar aquesta prova inicial simple)

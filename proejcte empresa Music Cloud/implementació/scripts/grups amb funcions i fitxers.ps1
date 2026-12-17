@@ -27,4 +27,10 @@ function Crear-Grup {
 }
 
 $grups = Import-Csv -Path $fitxer -Delimiter ";"
-$grups
+foreach ($fila in $grups) {
+    $nom = $fila.Nom
+    $ruta = $fila.Ruta
+
+    Write-Host "Nom: $nom"
+    Write-Host "Ruta: $ruta"
+}
