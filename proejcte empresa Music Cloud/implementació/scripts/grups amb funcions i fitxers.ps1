@@ -34,7 +34,6 @@ foreach ($fila in $grups) {
         Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop | Out-Null
     }
     catch {
-        Write-Host "el grup $nom sa saltat per no existeincia de la ruta $ruta"
         continue
     }
 
