@@ -31,6 +31,12 @@ foreach ($fila in $grups) {
     $nom = $fila.Nom
     $ruta = $fila.Ruta
 
-    Write-Host "Nom: $nom"
-    Write-Host "Ruta: $ruta"
+    $grup = Buscar-Grup -nom $nom
+
+    if (-not $grup) {
+        Write-Host "No s'ha trobat: $nom"
+    }
+    else {
+        Write-Host "Ja existeix: $nom"
+    }
 }
