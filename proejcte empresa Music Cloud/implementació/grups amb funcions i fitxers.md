@@ -77,3 +77,29 @@ GRP_CapInformatica
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >aqui es veu que realment san creat els grups.
+>ara comprovem si la comprovacio de OU per saltar o continuar a la creacio de gruo funciona;
+>he afeguit aixo: "GRP_CapInformatica;OU=GGrups,OU=MusicCloud,DC=musiccloud,DC=local" si ti fixes fica Grup amb 2 G i al script hem ficat aixo:
+```powershell
+    catch {
+        Write-Host "el grup $nom sa saltat per no existeincia de la ruta $ruta"
+        continue
+    }
+
+```
+>ara tornem a executar i mirem que pasa:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\grups amb funcions i fitxers.ps1"
+Ja existeix: GRP_Direccio
+Ja existeix: GRP_Administracio
+Ja existeix: GRP_SuportTecnic
+Ja existeix: GRP_ProduccioMusical
+Ja existeix: GRP_Informatica
+Ja existeix: GRP_Administradors
+Ja existeix: GRP_CapAdministracio
+Ja existeix: GRP_CapSuportTecnic
+Ja existeix: GRP_CapProdMusical
+el grup GRP_CapInformatica sa saltat per no existeincia de la ruta OU=GGrups,OU=MusicCloud,DC=musiccloud,DC=local
+Ja existeix: GRP_CapInformatica
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>aqui es veu que es salta ara treiem aixo i ja tindriem el script acabat.

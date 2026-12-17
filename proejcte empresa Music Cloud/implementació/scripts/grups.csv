@@ -8,4 +8,5 @@ GRP_Administradors;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
 GRP_CapAdministracio;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
 GRP_CapSuportTecnic;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
 GRP_CapProdMusical;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapInformatica;OU=GGrups,OU=MusicCloud,DC=musiccloud,DC=local
 GRP_CapInformatica;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local

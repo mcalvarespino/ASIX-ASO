@@ -30,6 +30,13 @@ $grups = Import-Csv -Path $fitxer -Delimiter ";"
 foreach ($fila in $grups) {
     $nom = $fila.Nom
     $ruta = $fila.Ruta
+    try {
+        Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop | Out-Null
+    }
+    catch {
+        Write-Host "el grup $nom sa saltat per no existeincia de la ruta $ruta"
+        continue
+    }
 
     $grup = Buscar-Grup -nom $nom
 
