@@ -9,6 +9,3 @@ Servidors;OU=MusicCloud,DC=musiccloud,DC=local
 Comptes_de_servei;OU=MusicCloud,DC=musiccloud,DC=local
 Comptes_de_servei;OU=MMusicCloud,DC=musiccloud,DC=local
 Comptes_de_servei;OU=aaMusicCloud,DC=musiccloud,DC=local
-Prova1;OU=MusicCloud,DC=musiccloud,DC=local
-Prova2;OU=NoExisteix,DC=musiccloud,DC=local
-Prova3;CN=GRP_Direccio,OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
