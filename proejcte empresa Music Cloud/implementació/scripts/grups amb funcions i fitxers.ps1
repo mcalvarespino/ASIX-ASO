@@ -34,9 +34,10 @@ foreach ($fila in $grups) {
     $grup = Buscar-Grup -nom $nom
 
     if (-not $grup) {
-        Write-Host "No s'ha trobat: $nom"
+        Crear-Grup -nom $nom -ruta $ruta
     }
     else {
         Write-Host "Ja existeix: $nom"
+
     }
 }

@@ -40,3 +40,40 @@ No s'ha trobat: GRP_CapInformatica
 PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
 ```
 >aqui es veu que funciona de manera correcte ara ficarem la funcio de crear el grup i provem si funciona.
+```
+```
+>ara hem afeguit la funcio crear gru i executem 2 cops el script la primera no hauria de sortir res i la segona vegada hauria de dir que tots existeixen:
+```powershell
+
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\grups amb funcions i fitxers.ps1"
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\grups amb funcions i fitxers.ps1"
+Ja existeix: GRP_Direccio
+Ja existeix: GRP_Administracio
+Ja existeix: GRP_SuportTecnic
+Ja existeix: GRP_ProduccioMusical
+Ja existeix: GRP_Informatica
+Ja existeix: GRP_Administradors
+Ja existeix: GRP_CapAdministracio
+Ja existeix: GRP_CapSuportTecnic
+Ja existeix: GRP_CapProdMusical
+Ja existeix: GRP_CapInformatica
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>ha funcionat correctament , ara passarem a  comprovar els grups si san creat retalment encara que enteoria si pero comprovem igual.
+```powershell
+----
+Prova
+GRP_Direccio
+GRP_Administracio
+GRP_SuportTecnic
+GRP_ProduccioMusical
+GRP_Informatica
+GRP_Administradors
+GRP_CapAdministracio
+GRP_CapSuportTecnic
+GRP_CapProdMusical
+GRP_CapInformatica
+
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>aqui es veu que realment san creat els grups.
