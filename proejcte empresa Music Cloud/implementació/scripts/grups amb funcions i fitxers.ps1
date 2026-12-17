@@ -1,0 +1,30 @@
+param (
+    [string]$fitxer = ".\grups.csv"
+)
+function Buscar-Grup {
+    param (
+        [string]$nom
+    )
+
+    try {
+        $grup = Get-ADGroup -Identity $nom -ErrorAction Stop
+    }
+    catch {
+        $grup = $null
+    }
+
+    return $grup
+}
+
+function Crear-Grup {
+    
+    param (
+        [string]$nom,
+        [string]$ruta
+    )
+
+    New-ADGroup -Name $nom -SamAccountName $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
+}
+
+$grups = Import-Csv -Path $fitxer -Delimiter ";"
+$grups

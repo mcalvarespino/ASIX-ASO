@@ -1,1 +1,22 @@
 >el plantejament per fer aquest seria el mateix que el de ous pero adaptant-loi per grups,primer faria la prova de que puc lleguir dades be i com a mi minteressa i despres adaptaria el bucle de grups per que passi per cada fila del fitxer la importacio i tal seria el mateix, i fa lo mateix si ja existeix ho dius sino ho creas i comprovem que la ruta existeixi previament avans de entrar al bucle per que no dongui error de aquest tipus.
+
+>la primera prova seria veure si es llegueix el fitxer ficantlo com a paramerre i abaix importantlo i mostrantlo:
+```powershell
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> & ".\grups amb funcions i fitxers.ps1"
+
+Nom                  Ruta
+---                  ----
+GRP_Direccio         OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_Administracio    OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_SuportTecnic     OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_ProduccioMusical OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_Informatica      OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_Administradors   OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapAdministracio OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapSuportTecnic  OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapProdMusical   OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapInformatica   OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+
+PS C:\Users\Administrador\git\ASIX-ASO\proejcte empresa Music Cloud\implementació\scripts> 
+```
+>aqui es veu que de moment va be.

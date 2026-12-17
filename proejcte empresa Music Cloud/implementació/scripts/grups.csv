@@ -1,0 +1,11 @@
+Nom;Ruta
+GRP_Direccio;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_Administracio;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_SuportTecnic;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_ProduccioMusical;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_Informatica;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_Administradors;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapAdministracio;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapSuportTecnic;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapProdMusical;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+GRP_CapInformatica;OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
